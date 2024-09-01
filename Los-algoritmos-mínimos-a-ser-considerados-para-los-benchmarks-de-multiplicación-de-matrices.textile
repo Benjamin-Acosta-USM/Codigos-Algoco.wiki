@@ -1,0 +1,1 @@
+#Algoritmo iterativo cúbico tradicional
