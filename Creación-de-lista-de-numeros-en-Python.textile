@@ -42,3 +42,18 @@ with open(nombre_archivo, 'w') as archivo:
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad} números escritos exitosamente.")
 </code></pre>
+#SemiOrdenado
+<pre><code>
+import random
+nombre_archivo = 'mi_archivo.txt'
+cantidad = int(input("¿Cuántos números generar?: "))
+with open(nombre_archivo, 'w') as archivo:
+    ordenados = list(range(1, cantidad // 2 + 1))
+    desordenados = list(range(cantidad // 2 + 1, cantidad + 1))
+    random.shuffle(desordenados)
+    numero = ordenados + desordenados
+    for i in numero:
+        archivo.write(f"{i}\n")
+    archivo.close()
+print(f"Archivo '{nombre_archivo}' creado y {cantidad} números escritos exitosamente.")
+</code></pre>
