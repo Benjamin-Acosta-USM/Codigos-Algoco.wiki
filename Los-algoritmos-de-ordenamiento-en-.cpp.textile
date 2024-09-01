@@ -17,7 +17,6 @@ void selectionSort(int arr[], int size){
             arr[minimun]=arr[i];
             arr[i]=temp;
         }
-        
     }
 }
 int main() {
