@@ -1,1 +1,2 @@
-Welcome to the Codigos-Algoco wiki!
+# Creacion de numero en archivo.txt
+
