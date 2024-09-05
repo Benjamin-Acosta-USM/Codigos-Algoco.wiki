@@ -1,5 +1,6 @@
 # ordenado
-`cont = 0
+<pre><code>
+cont = 0
 nombre_archivo = 'mi_archivo.txt'
 cantidad_de_numeros = int(input("¿Cuántos números generar?: "))
 with open(nombre_archivo, 'w') as archivo:
@@ -9,9 +10,9 @@ with open(nombre_archivo, 'w') as archivo:
         cont += 1
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad_de_numeros} números escritos exitosamente.")
-`
+<pre><code>
 # Random
-`
+<pre><code>
 import random
 cont = 0
 nombre_archivo = 'mi_archivo.txt'
@@ -23,7 +24,7 @@ with open(nombre_archivo, 'w') as archivo:
         cont += 1
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad_de_numeros} números escritos exitosamente.")
-`
+<pre><code>
 # Parcialmente Ordenado
 <pre><code>
 import random
@@ -41,7 +42,7 @@ with open(nombre_archivo, 'w') as archivo:
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad} números escritos exitosamente.")
 </code></pre>
-#SemiOrdenado
+# SemiOrdenado
 <pre><code>
 import random
 nombre_archivo = 'mi_archivo.txt'
