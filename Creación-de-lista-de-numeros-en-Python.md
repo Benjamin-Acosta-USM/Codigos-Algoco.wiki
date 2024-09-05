@@ -10,10 +10,8 @@ with open(nombre_archivo, 'w') as archivo:
         cont += 1
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad_de_numeros} números escritos exitosamente.")
-<pre><code>
-
-## Random
-
+</code></pre>
+# Random
 <pre><code>
 import random
 cont = 0
@@ -26,7 +24,7 @@ with open(nombre_archivo, 'w') as archivo:
         cont += 1
     archivo.close()
 print(f"Archivo '{nombre_archivo}' creado y {cantidad_de_numeros} números escritos exitosamente.")
-<pre><code>
+</code></pre>
 # Parcialmente Ordenado
 <pre><code>
 import random
