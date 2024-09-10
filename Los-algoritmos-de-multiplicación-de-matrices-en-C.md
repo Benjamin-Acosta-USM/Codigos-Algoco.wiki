@@ -53,6 +53,48 @@ void leer_matriz_desde_archivo(matrix& matriz, const string& nombre_archivo) {
     infile.close();
 }
 </code></pre>
+# main
+<pre><code>
+int main() {
+    srand(time(0));
+
+    // Leer matrices desde archivos
+    matrix matriz1, matriz2;
+    leer_matriz_desde_archivo(matriz1, "matriz1.txt");
+    leer_matriz_desde_archivo(matriz2, "matriz2.txt");
+
+    // Medición del tiempo para multiplicación tradicional
+    auto start1 = chrono::high_resolution_clock::now();
+    matrix resultado(matriz1.getRows(), matriz2.getCols());
+    multiplicar_matrices(matriz1, matriz2, resultado);
+    //cout << "Resultado tradicional: "<< endl;
+    //ver_matriz(resultado);
+    auto end1 = chrono::high_resolution_clock::now();
+    auto duration1 = chrono::duration_cast<chrono::microseconds>(end1 - start1).count();
+    cout << "Tiempo de ejecución tradicional: " << duration1 << " microsegundos" << endl;
+
+    // Medición del tiempo para multiplicación usando Strassen
+    auto start = chrono::high_resolution_clock::now();
+    matrix resultado_strassen(matriz1.getRows(), matriz2.getCols());
+    Strassen(matriz1, matriz2, resultado_strassen, matriz1.getRows());
+    //cout << "Resultado Strassen: "<< endl;
+    //ver_matriz(resultado_strassen);
+    auto end = chrono::high_resolution_clock::now();
+    auto duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    cout << "Tiempo de ejecución Strassen: " << duration << " microsegundos" << endl;
+
+    // Medición del tiempo para multiplicación optimizada
+    auto start2 = chrono::high_resolution_clock::now();
+    matrix resultado_opti(matriz1.getRows(), matriz2.getCols());
+    multiplicar_matrices_opti(matriz1, matriz2, resultado_opti);
+    //cout << "Resultado Opti: "<< endl;
+    //ver_matriz(resultado_opti);
+    auto end2 = chrono::high_resolution_clock::now();
+    auto duration2 = chrono::duration_cast<chrono::microseconds>(end2 - start2).count();
+    cout << "Tiempo de ejecución optimizado: " << duration2 << " microsegundos" << endl;
+    return 0;
+}
+</code></pre>
 # Algoritmo iterativo cúbico tradicional
 <pre><code>
 // Multiplicación de matrices tradicional
