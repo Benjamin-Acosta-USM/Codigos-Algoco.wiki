@@ -158,7 +158,7 @@ void multiplicar_matrices_opti(const matrix& matriz1, matrix& matriz2, matrix& r
 <pre><code>
 // Función para la multiplicación usando Strassen (simplificada)
 void Strassen(const matrix& A, const matrix& B, matrix& C, int n) {
-    if (n <= 64) {  // condicion para usar la multiplicación tradicional, con 64 porque es 2 elevado a 5 y optimiza mucha memoria y tiempo ya que una matriz de 64 se demora 1 segundo primedio. que es un tiempo optimo.
+    if (n <= 64) {  // condicion para usar la multiplicación tradicional, con 64 porque es 2 elevado a 6 y optimiza mucha memoria y tiempo ya que una matriz de 64 se demora 1 segundo primedio. que es un tiempo optimo.
         multiplicar_matrices(A, B, C);
         return;
     }
