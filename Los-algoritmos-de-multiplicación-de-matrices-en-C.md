@@ -53,7 +53,7 @@ void leer_matriz_desde_archivo(matrix& matriz, const string& nombre_archivo) {
     infile.close();
 }
 </code></pre>
-# main
+# main()
 <pre><code>
 int main() {
     srand(time(0));
