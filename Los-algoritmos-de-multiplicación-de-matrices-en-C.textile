@@ -77,4 +77,39 @@ void multiplicar_matrices(const matrix& A, const matrix& B, matrix& C) {
 }
 </code></pre>
 # Algoritmo iterativo cúbico Optimizado
+<pre><code>
+// Transposición de una matriz
+void transponer_matriz(matrix& matriz) {
+    int filas = matriz.getRows();
+    int columnas = matriz.getCols();
+    matrix transpuesta(columnas, filas);
+    for (int i = 0; i < filas; ++i) {
+        for (int j = 0; j < columnas; ++j) {
+            transpuesta[j][i] = matriz[i][j];
+        }
+    }
+    matriz = move(transpuesta);
+}
+
+// Multiplicación optimizada (con transposición)
+void multiplicar_matrices_opti(const matrix& matriz1, matrix& matriz2, matrix& resultado) {
+    int filas1 = matriz1.getRows();
+    int columnas1 = matriz1.getCols();
+    int filas2 = matriz2.getRows();
+    int columnas2 = matriz2.getCols();
+    if (columnas1 != filas2) {//condición general para la multiplicación de matrices
+        cout << "No es posible multiplicar las matrices debido a que el número de columnas de la primera matriz no es igual al número de filas de la segunda matriz." << endl;
+        return;
+    }
+    transponer_matriz(matriz2);  // Transponer la segunda matriz para acceso más eficiente
+    for (int i = 0; i < filas1; ++i) {
+        for (int j = 0; j < columnas2; ++j) {
+            int suma = 0;
+            for (int l = 0; l < columnas1; ++l) {
+                suma += matriz1[i][l] * matriz2[j][l];//debido a que la matriz esta transpuesta multiplicamos fila por fila
+            }
+            resultado[i][j] = suma;
+        }
+    }
+}</code></pre>
 # Algoritmo de Strassen
