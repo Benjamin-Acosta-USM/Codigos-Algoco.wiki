@@ -113,3 +113,91 @@ void multiplicar_matrices_opti(const matrix& matriz1, matrix& matriz2, matrix& r
     }
 }</code></pre>
 # Algoritmo de Strassen
+<pre><code>
+// Función para la multiplicación usando Strassen (simplificada)
+void Strassen(const matrix& A, const matrix& B, matrix& C, int n) {
+    if (n <= 64) {  // Umbral para usar la multiplicación tradicional
+        multiplicar_matrices(A, B, C);
+        return;
+    }
+    int halfSize = n / 2;
+    matrix A11(halfSize, halfSize);
+    matrix A12(halfSize, halfSize);
+    matrix A21(halfSize, halfSize);
+    matrix A22(halfSize, halfSize);
+    matrix B11(halfSize, halfSize);
+    matrix B12(halfSize, halfSize);
+    matrix B21(halfSize, halfSize);
+    matrix B22(halfSize, halfSize);
+    // División de matrices y operaciones de Strassen, minimizando creaciones de temporales
+    matrix Temp1(halfSize, halfSize);
+    matrix Temp2(halfSize, halfSize);
+    matrix M1(halfSize, halfSize);
+    matrix M2(halfSize, halfSize);
+    matrix M3(halfSize, halfSize);
+    matrix M4(halfSize, halfSize);
+    matrix M5(halfSize, halfSize);
+    matrix M6(halfSize, halfSize);
+    matrix M7(halfSize, halfSize);
+    // M1 = (A11 + A22) * (B11 + B22)
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp1[i][j] = A[i][j] + A[i + halfSize][j + halfSize];
+            Temp2[i][j] = B[i][j] + B[i + halfSize][j + halfSize];
+        }
+    }
+    Strassen(Temp1, Temp2, M1, halfSize);
+    // M2 = (A21 + A22) * B11
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp1[i][j] = A[i + halfSize][j] + A[i + halfSize][j + halfSize];
+        }
+    }
+    Strassen(Temp1, B11, M2, halfSize);
+    // M3 = A11 * (B12 - B22)
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp2[i][j] = B[i][j + halfSize] - B[i + halfSize][j + halfSize];
+        }
+    }
+    Strassen(A11, Temp2, M3, halfSize);
+    // M4 = A22 * (B21 - B11)
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp2[i][j] = B[i + halfSize][j] - B[i][j];
+        }
+    }
+    Strassen(A22, Temp2, M4, halfSize);
+    // M5 = (A11 + A12) * B22
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp1[i][j] = A[i][j] + A[i][j + halfSize];
+        }
+    }
+    Strassen(Temp1, B22, M5, halfSize);
+    // M6 = (A21 - A11) * (B11 + B12)
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp1[i][j] = A[i + halfSize][j] - A[i][j];
+            Temp2[i][j] = B[i][j] + B[i][j + halfSize];
+        }
+    }
+    Strassen(Temp1, Temp2, M6, halfSize);
+    // M7 = (A12 - A22) * (B21 + B22)
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            Temp1[i][j] = A[i][j + halfSize] - A[i + halfSize][j + halfSize];
+            Temp2[i][j] = B[i + halfSize][j] + B[i + halfSize][j + halfSize];
+        }
+    }
+    Strassen(Temp1, Temp2, M7, halfSize);
+    // Combinación de resultados
+    for (int i = 0; i < halfSize; ++i) {
+        for (int j = 0; j < halfSize; ++j) {
+            C[i][j] = M1[i][j] + M4[i][j] - M5[i][j] + M7[i][j];
+            C[i][j + halfSize] = M3[i][j] + M5[i][j];
+            C[i + halfSize][j] = M2[i][j] + M4[i][j];
+            C[i + halfSize][j + halfSize] = M1[i][j] - M2[i][j] + M3[i][j] + M6[i][j];
+        }
+    }
+}</code></pre>
