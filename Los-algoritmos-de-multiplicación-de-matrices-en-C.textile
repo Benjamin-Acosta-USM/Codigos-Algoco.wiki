@@ -1,4 +1,4 @@
-# Definición de las matrices y funciones para leer y ver las matrices
+## Definición de las matrices
 <pre><code>
 #include <iostream>
 #include <vector>
@@ -21,6 +21,9 @@ public:
     int getRows() const { return rows; }
     int getCols() const { return cols; }
 };
+</code></pre>
+## funcion para ver matrices y leer las matrices del archivo.txt 
+<pre><code>
 void ver_matriz(matrix& matriz) {
     int filas = matriz.getRows();
     int columnas = matriz.getCols();
