@@ -20,23 +20,16 @@ void selectionSort(int arr[], int size){
 </code></pre>
 # MergeSort
 <pre><code>
-#include<iostream>
-#include <fstream> 
-#include <chrono>
-#include <vector>
-using namespace std;
 void merge(int arr[], int left, int mid, int right) {
     int n1 = mid - left + 1;
     int n2 = right - mid;
-    std::vector<int> L(n1);
-    std::vector<int> R(n2);
+    vector<int> L(n1);
+    vector<int> R(n2);
     for (int i = 0; i < n1; i++)
         L[i] = arr[left + i];
     for (int j = 0; j < n2; j++)
         R[j] = arr[mid + 1 + j];
-    int i = 0;
-    int j = 0;
-    int k = left;
+    int i = 0, j = 0, k = left;
     while (i < n1 && j < n2) {
         if (L[i] <= R[j]) {
             arr[k] = L[i];
@@ -58,44 +51,14 @@ void merge(int arr[], int left, int mid, int right) {
         k++;
     }
 }
-void MergeSort(int arr[], int left, int right) {
+
+void mergeSort(int arr[], int left, int right) {
     if (left < right) {
         int mid = left + (right - left) / 2;
-        MergeSort(arr, left, mid);
-        MergeSort(arr, mid + 1, right);
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
         merge(arr, left, mid, right);
     }
-}
-int main() {
-    int size;
-    cout<<"ingresar el largo del arreglo: "<< endl;
-    cin>>size;
-    int myarr[size];
-    ifstream infile("mi_archivo.txt"); 
-    if (!infile.is_open()) {
-        cerr << "Error al abrir el archivo." << endl;
-        return 1;
-    }
-    for (int i = 0; i < size; i++) {
-        infile>>myarr[i];
-    }
-    infile.close();
-    cout << "Arreglo leído del archivo:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    auto start = chrono::high_resolution_clock::now();
-    MergeSort(myarr, 0, size-1);
-    auto end = chrono::high_resolution_clock::now();
-    auto duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
-    cout << "Arreglo ordenado:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    cout << "Tiempo de ejecución: " << duration << " microsegundos" << endl;
-    return 0;
 }
 </code></pre>
 # QuickSort
