@@ -1,54 +1,26 @@
 # SelectionSort
 <pre><code>
 #include<iostream>
-#include<fstream> 
-#include<chrono>
+#include <fstream> 
+#include <chrono>
+#include <vector>
+#include <algorithm> 
 using namespace std;
+
 void selectionSort(int arr[], int size){
-    for(int i=0;i < size-1;i++){
-        int minimun=i;
-        for(int j=i+1;j<size;j++){
-            if(arr[j]<arr[minimun]){
-                minimun=j;
+    for(int i=0; i < size-1; i++){
+        int minimun = i;
+        for(int j = i+1; j < size; j++){
+            if(arr[j] < arr[minimun]){
+                minimun = j;
             }
         }
-        if (minimun !=i){
+        if (minimun != i){
             int temp = arr[minimun];
-            arr[minimun]=arr[i];
-            arr[i]=temp;
+            arr[minimun] = arr[i];
+            arr[i] = temp;
         }
     }
-}
-int main() {
-    int size;
-    cout<<"ingresar el largo del arreglo: "<< endl;
-    cin>>size;
-    int myarr[size];
-    ifstream infile("mi_archivo.txt"); 
-    if (!infile.is_open()) {
-        cerr << "Error al abrir el archivo." << endl;
-        return 1;
-    }
-    for (int i = 0; i < size; i++) {
-        infile>>myarr[i];
-    }
-    infile.close();
-    cout << "Arreglo leído del archivo:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    auto start = chrono::high_resolution_clock::now();
-    selectionSort(myarr, size);
-    auto end = chrono::high_resolution_clock::now();
-    auto duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
-    cout << "Arreglo ordenado:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    cout << "Tiempo de ejecución: " << duration << " microsegundos" << endl;
-    return 0;
 }
 </code></pre>
 # MergeSort
