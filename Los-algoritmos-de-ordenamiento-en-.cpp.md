@@ -1,10 +1,5 @@
 # SelectionSort
 <pre><code>
-#include<iostream>
-#include <fstream> 
-#include <chrono>
-#include <vector>
-#include <algorithm> 
 using namespace std;
 
 void selectionSort(int arr[], int size){
