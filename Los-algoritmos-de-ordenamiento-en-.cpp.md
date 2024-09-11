@@ -5,7 +5,7 @@ using namespace std;
 void selectionSort(int arr[], int size){
     for(int i=0; i < size-1; i++){
         int minimun = i;
-        for(int j = i+1; j < size; j++){
+        for(int j = i+1; j < size; j++){//busca el minimo y lo coloca al principio, asi recorriendo toda la lista
             if(arr[j] < arr[minimun]){
                 minimun = j;
             }
@@ -20,7 +20,7 @@ void selectionSort(int arr[], int size){
 </code></pre>
 # MergeSort
 <pre><code>
-void merge(int arr[], int left, int mid, int right) {
+void merge(int arr[], int left, int mid, int right) {//divide a la mitad la lista y la vuelve los estractos dinamicos creando copias hasta terminar
     int n1 = mid - left + 1;
     int n2 = right - mid;
     vector<int> L(n1);
@@ -63,7 +63,7 @@ void mergeSort(int arr[], int left, int right) {
 </code></pre>
 # QuickSort
 <pre><code>
-void QuickSort(int arr[],int inicio, int final){
+void QuickSort(int arr[],int inicio, int final){//con un pivote definido al principio va ordenando la lista dejando lo menores atras y con los mayores adelante
     int pivote=arr[inicio];
     int i=inicio;
     int j=final;
