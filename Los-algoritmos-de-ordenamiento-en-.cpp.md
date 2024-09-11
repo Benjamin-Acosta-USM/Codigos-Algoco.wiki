@@ -89,3 +89,87 @@ void QuickSort(int arr[],int inicio, int final){
     }
 }
 </code></pre>
+# main()
+<pre><code>int main() {
+    // Leer los datos desde el archivo
+    ifstream infile("mi_archivo.txt"); 
+    if (!infile.is_open()) {
+        cerr << "Error al abrir el archivo." << endl;
+        return 1;
+    }
+
+    // Leer el tamaño del arreglo
+    int size;
+    infile >> size;
+
+    // Usar vector para almacenar el arreglo de forma dinámica
+    vector<int> originalArr(size);
+
+    // Leer los valores del archivo
+    for (int i = 0; i < size; i++) {
+        infile >> originalArr[i];
+    }
+    infile.close();
+
+    //cout << "Arreglo leído del archivo:" << endl;
+    //for (int i = 0; i < size; i++) {
+    //    cout << originalArr[i] << " ";
+    //}
+    //cout << endl;
+
+    // Crear copias del arreglo para cada algoritmo
+    vector<int> arrSelection = originalArr;
+    vector<int> arrMerge = originalArr;
+    vector<int> arrQuick = originalArr;
+
+    // Selection Sort
+    auto start = chrono::high_resolution_clock::now();
+    selectionSort(arrSelection.data(), size);
+    auto end = chrono::high_resolution_clock::now();
+    auto duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    //cout << "Arreglo ordenado por Selection Sort:" << endl;
+    //for (int i = 0; i < size; i++) {
+    //    cout << arrSelection[i] << " ";
+    //}
+    //cout << endl;
+    cout << "Tiempo de ejecución (Selection Sort): " << duration << " microsegundos" << endl;
+
+    // Merge Sort
+    start = chrono::high_resolution_clock::now();
+    mergeSort(arrMerge.data(), 0, size - 1);
+    end = chrono::high_resolution_clock::now();
+    duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    //cout << "Arreglo ordenado por Merge Sort:" << endl;
+    //for (int i = 0; i < size; i++) {
+    //    cout << arrMerge[i] << " ";
+    //}
+    //cout << endl;
+    cout << "Tiempo de ejecución (Merge Sort): " << duration << " microsegundos" << endl;
+
+    // Quick Sort
+    start = chrono::high_resolution_clock::now();
+    QuickSort(arrQuick.data(), 0, size - 1);
+    end = chrono::high_resolution_clock::now();
+    duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    //cout << "Arreglo ordenado por Quick Sort:" << endl;
+    //for (int i = 0; i < size; i++) {
+    //    cout << arrQuick[i] << " ";
+    //}
+    //cout << endl;
+    cout << "Tiempo de ejecución (Quick Sort): " << duration << " microsegundos" << endl;
+
+    // std::sort
+    start = chrono::high_resolution_clock::now();
+    sort(originalArr.begin(), originalArr.end());  // Usamos std::sort para ordenar el arreglo
+    end = chrono::high_resolution_clock::now();
+    duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
+    //cout << "Arreglo ordenado por sort:" << endl;
+    //for (int i = 0; i < size; i++) {
+    //    cout << originalArr[i] << " ";
+    //}
+    //cout << endl;
+    cout << "Tiempo de ejecución (sort): " << duration << " microsegundos" << endl;
+
+    return 0;
+}
+</code></pre>
