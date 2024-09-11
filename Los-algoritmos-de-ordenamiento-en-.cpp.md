@@ -63,11 +63,6 @@ void mergeSort(int arr[], int left, int right) {
 </code></pre>
 # QuickSort
 <pre><code>
-#include<iostream>
-#include <fstream> 
-#include <chrono>
-#include <vector>
-using namespace std;
 void QuickSort(int arr[],int inicio, int final){
     int pivote=arr[inicio];
     int i=inicio;
@@ -79,7 +74,7 @@ void QuickSort(int arr[],int inicio, int final){
             {
                 double temp;
                 temp=arr[i];
-                arr[i]=arr[j]; /*intercambia A[i] con A[j] */
+                arr[i]=arr[j];
                 arr[j]=temp;
                 i++;
                 j--;
@@ -92,36 +87,5 @@ void QuickSort(int arr[],int inicio, int final){
     if(i<final){
         QuickSort(arr,i,final);
     }
-}
-int main() {
-    int size;
-    cout<<"ingresar el largo del arreglo: "<< endl;
-    cin>>size;
-    int myarr[size];
-    ifstream infile("mi_archivo.txt"); 
-    if (!infile.is_open()) {
-        cerr << "Error al abrir el archivo." << endl;
-        return 1;
-    }
-    for (int i = 0; i < size; i++) {
-        infile>>myarr[i];
-    }
-    infile.close();
-    cout << "Arreglo leído del archivo:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    auto start = chrono::high_resolution_clock::now();
-    QuickSort(myarr, 0, size-1);
-    auto end = chrono::high_resolution_clock::now();
-    auto duration = chrono::duration_cast<chrono::microseconds>(end - start).count();
-    cout << "Arreglo ordenado:" << endl;
-    for (int i = 0; i < size; i++) {
-        cout << myarr[i] << " ";
-    }
-    cout << endl;
-    cout << "Tiempo de ejecución: " << duration << " microsegundos" << endl;
-    return 0;
 }
 </code></pre>
