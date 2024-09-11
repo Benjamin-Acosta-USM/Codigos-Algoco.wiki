@@ -4,6 +4,7 @@ cont = 0
 nombre_archivo = 'mi_archivo.txt'
 cantidad_de_numeros = int(input("¿Cuántos números generar?: "))
 with open(nombre_archivo, 'w') as archivo:
+    archivo.write(f"{cantidad_de_numeros}\n")
     while cont < cantidad_de_numeros:
         numero = cont
         archivo.write(f"{numero}\n") 
@@ -18,6 +19,7 @@ cont = 0
 nombre_archivo = 'mi_archivo.txt'
 cantidad_de_numeros = int(input("¿Cuántos números generar?: "))
 with open(nombre_archivo, 'w') as archivo:
+    archivo.write(f"{cantidad_de_numeros}\n")
     while cont < cantidad_de_numeros:
         numero = random.randint(1, 1000)
         archivo.write(f"{numero}\n") 
@@ -32,6 +34,7 @@ cont = 0
 nombre_archivo = 'mi_archivo.txt'
 cantidad = int(input("¿Cuántos números generar?: "))
 with open(nombre_archivo, 'w') as archivo:
+    archivo.write(f"{cantidad}\n")
     numeros = list(range(1, cantidad + 1))
     inicio_segmento = random.randint(1, cantidad - 1)
     segmento = numeros[inicio_segmento:]
@@ -48,6 +51,7 @@ import random
 nombre_archivo = 'mi_archivo.txt'
 cantidad = int(input("¿Cuántos números generar?: "))
 with open(nombre_archivo, 'w') as archivo:
+    archivo.write(f"{cantidad}\n")
     ordenados = list(range(1, cantidad // 2 + 1))
     desordenados = list(range(cantidad // 2 + 1, cantidad + 1))
     random.shuffle(desordenados)
